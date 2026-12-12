@@ -215,7 +215,7 @@ wheels = [
 
 [[package]]
 name = "hundredandten-automation-engineadapter"
-version = "0.0.16"
+version = "0.0.17"
 source = { editable = "packages/hundredandten-automation-engineadapter" }
 dependencies = [
     { name = "hundredandten-deck" },
@@ -240,7 +240,7 @@ test = [{ name = "hundredandten-testing", editable = "packages/hundredandten-tes
 
 [[package]]
 name = "hundredandten-automation-naive"
-version = "0.0.16"
+version = "0.0.17"
 source = { editable = "packages/hundredandten-automation-naive" }
 dependencies = [
     { name = "hundredandten-deck" },
@@ -269,12 +269,12 @@ test = [
 
 [[package]]
 name = "hundredandten-deck"
-version = "0.0.13"
+version = "0.0.14"
 source = { editable = "packages/hundredandten-deck" }
 
 [[package]]
 name = "hundredandten-engine"
-version = "0.0.17"
+version = "0.0.18"
 source = { editable = "packages/hundredandten-engine" }
 dependencies = [
     { name = "hundredandten-deck" },
@@ -285,7 +285,7 @@ requires-dist = [{ name = "hundredandten-deck", editable = "packages/hundredandt
 
 [[package]]
 name = "hundredandten-state"
-version = "0.0.16"
+version = "0.0.17"
 source = { editable = "packages/hundredandten-state" }
 dependencies = [
     { name = "hundredandten-deck" },
