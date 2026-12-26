@@ -5,12 +5,12 @@ members = ["packages/*"]
 # Pins the uv used in CI (setup-uv reads it via `version-file: pyproject.toml`) so dependabot
 # keeps it current. Keep in lockstep with `uv_build==` in each package's build-system.
 build = [
-    "uv==0.13.16",
+    "uv==0.14.0",
 ]
 lint = [
-    "pylint==4.2.0",
+    "pylint==4.2.1",
     "pyright==1.1.414",
-    "ruff==0.17.7",
+    "ruff==0.17.8",
     "black==26.12.0",
 ]
 test = [
