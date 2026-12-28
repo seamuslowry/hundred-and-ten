@@ -12,6 +12,26 @@ from hundredandten.testing import arrange
 class TestBidding(TestCase):
     """Unit tests for bidding within a round of Game"""
 
+    def test_leading_bidder_during_bidding(self):
+        """A pass leaves the lead unchanged and a higher bid takes it."""
+
+        game = arrange.game(Status.BIDDING)
+        current = game.active_round
+        self.assertIsNone(current.leading_bidder)
+        game.act(Bid(current.active_player.identifier, BidAmount.PASS))
+        self.assertIsNone(current.leading_bidder)
+
+        first = current.active_player
+        game.act(Bid(first.identifier, BidAmount.FIFTEEN))
+        self.assertEqual(current.leading_bidder, first)
+        self.assertIsNone(current.active_bidder)
+
+        second = current.active_player
+        game.act(Bid(second.identifier, BidAmount.TWENTY))
+        self.assertEqual(current.leading_bidder, second)
+        game.act(Bid(current.active_player.identifier, BidAmount.PASS))
+        self.assertEqual(current.leading_bidder, second)
+
     def test_error_when_no_dealer(self):
         """Round must always have a dealer"""
 
@@ -93,6 +113,7 @@ class TestBidding(TestCase):
         game.act(Bid(game.active_round.active_player.identifier, BidAmount.FIFTEEN))
 
         self.assertIsNone(game.active_round.active_bidder)  # competing bids
+        self.assertEqual(game.active_round.leading_bidder, game.active_round.dealer)
 
         game.act(Bid(game.active_round.active_player.identifier, BidAmount.PASS))
 

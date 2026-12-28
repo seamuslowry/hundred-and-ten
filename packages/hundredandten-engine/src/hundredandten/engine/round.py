@@ -155,6 +155,18 @@ class Round:
         return max(self.bids).amount if self.bids else None
 
     @cached_property
+    def leading_bidder(self) -> RoundPlayer | None:
+        """Player holding the high bid, even while bidding is still open."""
+        if not self.active_bid:
+            return None
+
+        # The dealer can take the lead by matching the current high bid.
+        leader = next(
+            bid for bid in reversed(self.bids) if bid.amount == self.active_bid
+        )
+        return player_by_identifier(self.players, leader.identifier)
+
+    @cached_property
     def bidders(self) -> list[RoundPlayer]:
         """Anyone in this round that can still submit a bid."""
         return [
